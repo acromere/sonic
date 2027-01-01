@@ -185,20 +185,21 @@ public class FrameRenderer {
 		java.awt.Color barColor = Colors.asAwtColor( settings.barColor() );
 
 		// Render spectrum
-		int barCount = spectrum.size();
-		int barMaxHeight = frameHeight / 2;
+		final int barCount = spectrum.size();
+		final int barMaxHeight = frameHeight / 2;
 		BarDrawer barDrawer = settings.barStyle().getDrawer();
-		//double barWidth = (double)frameWidth / (double)spectrum.size();
-		double barCenter = (double)frameHeight / 2.0;
-		for( int i = 0; i < spectrum.size(); i++ ) {
-			//			double x = barWidth * i;
-			//			double barHeight = spectrum.get( i ) * (frameHeight / 2.0);
-			double x = (Math.log10( i + 1 ) / Math.log10( barCount )) * frameWidth;
-			double barWidth = (Math.log10( i + 2 ) / Math.log10( barCount )) * frameWidth - x;
+		double barWidth = (double)frameWidth / (double)barCount;
+		final double barVCenter = (double)frameHeight / 2.0;
+		for( int i = 0; i < barCount; i++ ) {
+			double x = barWidth * i;
+			//double barHeight = spectrum.get( i ) * (frameHeight / 2.0);
+			//double x = (Math.log10( i + 1 ) / Math.log10( barCount )) * frameWidth;
+			//double barWidth = (Math.log10( i + 2 ) / Math.log10( barCount )) * frameWidth - x;
 			barWidth = Math.max( 1, barWidth );
 			double barHeight = spectrum.get( i ) * barMaxHeight;
-			graphics.setColor( ColorUtil.colorWithIntensity( barColor, spectrum.get( i ) ) );
-			barDrawer.drawBar( graphics, (int)barWidth, (int)barHeight, (int)x, (int)barCenter );
+			//graphics.setColor( ColorUtil.colorWithIntensity( barColor, spectrum.get( i ) ) );
+			graphics.setColor( barColor );
+			barDrawer.drawBar( graphics, (int)barWidth, (int)barHeight, (int)x, (int)barVCenter );
 		}
 
 		return new IndexedImage( frame, frameIndex );
